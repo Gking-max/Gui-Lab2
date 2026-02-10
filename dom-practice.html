@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Selection Practice</title>
+</head>
+<body>
+    <h1 id="title">DOM Selection Lab</h1>
+    
+    <p class="info">This is the first paragraph demonstrating DOM selection methods.</p>
+    <p class="info">This is the second paragraph showing different selection techniques.</p>
+    <p class="info">This is the third paragraph for querySelectorAll practice.</p>
+    
+    <div id="container">
+        <button class="action-btn">Action Button 1</button>
+        <button class="action-btn">Action Button 2</button>
+        <button id="special-btn">Special Button</button>
+    </div>
+
+    <script defer>
+        // Task 2: DOM Selection with Error Handling
+        
+        // 1. Select title element with getElementById
+        const title = document.getElementById("title");
+        if (!title) {
+            console.error("Title element not found");
+        } else {
+            console.log("Title element:", title);
+        }
+        
+        // 2. Select first paragraph with querySelector
+        const firstParagraph = document.querySelector(".info");
+        if (!firstParagraph) {
+            console.error("First paragraph not found");
+        } else {
+            console.log("First paragraph:", firstParagraph);
+        }
+        
+        // 3. Select all action buttons with querySelectorAll
+        const actionButtons = document.querySelectorAll(".action-btn");
+        if (actionButtons.length === 0) {
+            console.error("No action buttons found");
+        } else {
+            console.log(`Found ${actionButtons.length} action buttons:`, actionButtons);
+        }
+        
+        // 4. Select special button (additional practice)
+        const specialBtn = document.getElementById("special-btn");
+        if (!specialBtn) {
+            console.error("Special button not found");
+        } else {
+            console.log("Special button:", specialBtn);
+        }
+        
+        // 5. Select container div
+        const container = document.getElementById("container");
+        if (!container) {
+            console.error("Container not found");
+        } else {
+            console.log("Container:", container);
+        }
+    </script>
+</body>
+</html>

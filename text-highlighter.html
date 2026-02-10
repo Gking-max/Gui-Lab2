@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Highlighter</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        #page-title {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        
+        .paragraph {
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .highlight {
+            background-color: yellow !important;
+            padding: 10px;
+            border-left: 4px solid orange;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .button-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #3498db;
+            color: white;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        #highlight-btn {
+            background-color: #27ae60;
+        }
+        
+        #clear-btn {
+            background-color: #e74c3c;
+        }
+        
+        #toggle-btn {
+            background-color: #f39c12;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="page-title">Text Highlighter</h1>
+    
+    <p class="paragraph">This is the first paragraph. It contains some sample text to demonstrate the highlighting functionality. You can highlight this text using the buttons below.</p>
+    
+    <p class="paragraph">This is the second paragraph. It shows how the highlight class can be applied to multiple elements at once. The highlighting effect makes important text stand out visually.</p>
+    
+    <p class="paragraph">This is the third paragraph. Notice how each paragraph has its own styling that changes when highlighted. The transition effect makes the change smooth and visually appealing.</p>
+    
+    <p class="paragraph">This is the fourth paragraph. It demonstrates the complete functionality including highlighting all paragraphs, clearing highlights, and toggling individual paragraphs.</p>
+    
+    <div class="button-container">
+        <button id="highlight-btn">Highlight All</button>
+        <button id="clear-btn">Clear Highlights</button>
+        <button id="toggle-btn">Toggle First Paragraph</button>
+    </div>
+
+    <script>
+        // Task 3: Event Handlers with classList
+        
+        // Select all paragraphs
+        const paragraphs = document.querySelectorAll('.paragraph');
+        if (paragraphs.length === 0) {
+            console.error('No paragraphs found');
+        } else {
+            console.log(`Found ${paragraphs.length} paragraphs`);
+        }
+        
+        // Select first paragraph
+        const firstParagraph = document.querySelector('.paragraph');
+        if (!firstParagraph) {
+            console.error('First paragraph not found');
+        }
+        
+        // Select buttons
+        const highlightBtn = document.getElementById('highlight-btn');
+        const clearBtn = document.getElementById('clear-btn');
+        const toggleBtn = document.getElementById('toggle-btn');
+        
+        // Error checking for buttons
+        if (!highlightBtn) console.error('Highlight button not found');
+        if (!clearBtn) console.error('Clear button not found');
+        if (!toggleBtn) console.error('Toggle button not found');
+        
+        // Event handler for Highlight All button
+        highlightBtn.addEventListener('click', () => {
+            paragraphs.forEach(p => {
+                p.classList.add('highlight');
+            });
+            console.log('Highlighted all paragraphs');
+        });
+        
+        // Event handler for Clear Highlights button
+        clearBtn.addEventListener('click', () => {
+            paragraphs.forEach(p => {
+                p.classList.remove('highlight');
+            });
+            console.log('Cleared all highlights');
+        });
+        
+        // Event handler for Toggle First Paragraph button
+        toggleBtn.addEventListener('click', () => {
+            firstParagraph.classList.toggle('highlight');
+            const isHighlighted = firstParagraph.classList.contains('highlight');
+            console.log(`First paragraph ${isHighlighted ? 'highlighted' : 'unhighlighted'}`);
+        });
+    </script>
+</body>
+</html>

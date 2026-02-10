@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Changer Lab</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        
+        #main-heading {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        .box-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .box {
+            width: 200px;
+            height: 200px;
+            background-color: lightgray;
+            border: 2px solid black;
+            margin: 10px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .button-container {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            transition: transform 0.2s;
+        }
+        
+        button:hover {
+            transform: scale(1.05);
+        }
+        
+        #btn-red {
+            background-color: #e74c3c;
+        }
+        
+        #btn-blue {
+            background-color: #3498db;
+        }
+        
+        #btn-green {
+            background-color: #2ecc71;
+        }
+        
+        #reset-btn {
+            background-color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="main-heading">Color Changer Lab</h1>
+    
+    <div class="box-container">
+        <div class="box" id="box1">Box 1</div>
+        <div class="box" id="box2">Box 2</div>
+        <div class="box" id="box3">Box 3</div>
+    </div>
+    
+    <div class="button-container">
+        <button id="btn-red">Make Red</button>
+        <button id="btn-blue">Make Blue</button>
+        <button id="btn-green">Make Green</button>
+        <button id="reset-btn">Reset All</button>
+    </div>
+
+    <script>
+        // Task 3: Event Handlers
+        
+        // Select all boxes
+        const boxes = document.querySelectorAll('.box');
+        if (boxes.length === 0) {
+            console.error('No boxes found');
+        } else {
+            console.log(`Found ${boxes.length} boxes`);
+        }
+        
+        // Select buttons
+        const redBtn = document.getElementById('btn-red');
+        const blueBtn = document.getElementById('btn-blue');
+        const greenBtn = document.getElementById('btn-green');
+        const resetBtn = document.getElementById('reset-btn');
+        
+        // Error checking for buttons
+        if (!redBtn) console.error('Red button not found');
+        if (!blueBtn) console.error('Blue button not found');
+        if (!greenBtn) console.error('Green button not found');
+        if (!resetBtn) console.error('Reset button not found');
+        
+        // Event handler for Make Red button
+        redBtn.addEventListener('click', () => {
+            boxes.forEach(box => {
+                box.style.backgroundColor = 'red';
+            });
+            console.log('Changed all boxes to red');
+        });
+        
+        // Event handler for Make Blue button
+        blueBtn.addEventListener('click', () => {
+            boxes.forEach(box => {
+                box.style.backgroundColor = 'blue';
+            });
+            console.log('Changed all boxes to blue');
+        });
+        
+        // Event handler for Make Green button
+        greenBtn.addEventListener('click', () => {
+            boxes.forEach(box => {
+                box.style.backgroundColor = 'green';
+            });
+            console.log('Changed all boxes to green');
+        });
+        
+        // Event handler for Reset All button
+        resetBtn.addEventListener('click', () => {
+            boxes.forEach(box => {
+                box.style.backgroundColor = 'lightgray';
+            });
+            console.log('Reset all boxes to default color');
+        });
+    </script>
+</body>
+</html>
